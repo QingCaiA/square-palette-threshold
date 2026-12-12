@@ -1,0 +1,38 @@
+Squares of one cell (cyclic vertex order)
+0123 0132 0138 0142 0213 0238 0389 1245 1265 1324 2456 2476 4567
+
+Input: complete on 1 vertices
+mode      | order | edges | cycles | rainbow | used
+ordinary  |    34 |    69 |     52 |       0 |     5
+avoiding  |    34 |    69 |     52 |       0 |     5
+refined   |    34 |    69 |     52 |       0 |    21
+
+Input: complete on 5 vertices
+mode      | order | edges | cycles | rainbow | used
+ordinary  |   800 |  1705 |   1300 |      10 |     5
+avoiding  |   800 |  1705 |   1300 |       0 |     5
+refined   |   800 |  1705 |   1300 |       0 |   505
+
+Input: complete on 6 vertices
+mode      | order | edges | cycles | rainbow | used
+ordinary  |  1149 |  2454 |   1872 |      15 |     5
+avoiding  |  1149 |  2454 |   1872 |       0 |     6
+refined   |  1149 |  2454 |   1872 |       0 |   726
+
+Input: complete on 9 vertices
+mode      | order | edges | cycles | rainbow | used
+ordinary  |  2574 |  5517 |   4212 |      36 |     5
+avoiding  |  2574 |  5517 |   4212 |       0 |     9
+refined   |  2574 |  5517 |   4212 |       0 |  1629
+
+Input: path on 9 vertices
+mode      | order | edges | cycles | rainbow | used
+ordinary  |  2602 |  5517 |   4212 |       8 |     5
+avoiding  |  2602 |  5517 |   4212 |       0 |     5
+refined   |  2602 |  5517 |   4212 |       0 |  1629
+
+Input: complete on 12 vertices
+mode      | order | edges | cycles | rainbow | used
+ordinary  |  4566 |  9804 |   7488 |      66 |     5
+avoiding  |  4566 |  9804 |   7488 |       0 |    12
+refined   |  4566 |  9804 |   7488 |       0 |  2892

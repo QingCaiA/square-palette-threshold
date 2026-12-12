@@ -1,0 +1,986 @@
+Source checks passed for 36 modules and 125 named public theorems and lemmas.
+$ lean --version
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking git rev-parse HEAD and git status --porcelain --untracked-files=no
+mathlib
+c44e0c8ee63ca166450922a373c7409c5d26b00b
+plausible
+77e08eddc486491d7b9e470926b3dbe50319451a
+LeanSearchClient
+25078369972d295301f5a1e53c3e5850cf6d9d4c
+importGraph
+e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b
+proofwidgets
+c4919189477c3221e6a204008998b0d724f49904
+aesop
+5d50b08dedd7d69b3d9b3176e0d58a23af228884
+Qq
+fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02
+batteries
+f5d04a9c4973d401c8c92500711518f7c656f034
+Cli
+02dbd02bc00ec4916e99b04b2245b30200e200d0
+LEAN_PATH consists of a fresh build directory and the package build paths.
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/Base.olean Sharp/Base.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/Force.olean Sharp/Force.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/Frame.olean Sharp/Frame.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/Local.olean Sharp/Local.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/Table.olean Sharp/Table.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/Glue.olean Sharp/Glue.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/Pick.olean Sharp/Pick.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/Plug.olean Sharp/Plug.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/Signal.olean Sharp/Signal.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/Transfer.olean Sharp/Transfer.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/Interpolate.olean Sharp/Interpolate.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/Cap.olean Sharp/Cap.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/Comparison.olean Sharp/Comparison.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/LiftTree.olean Sharp/LiftTree.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/LiftTarget.olean Sharp/LiftTarget.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/LiftColour.olean Sharp/LiftColour.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/Lift.olean Sharp/Lift.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/LiftExactCount.olean Sharp/LiftExactCount.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/LiftExact.olean Sharp/LiftExact.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/LiftExactInterval.olean Sharp/LiftExactInterval.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/Loop.olean Sharp/Loop.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/LowBase.olean Sharp/LowBase.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/LowBelt.olean Sharp/LowBelt.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/LowTripod.olean Sharp/LowTripod.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/LowCube.olean Sharp/LowCube.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/LowPeel.olean Sharp/LowPeel.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/LowRungs.olean Sharp/LowRungs.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/LowMain.olean Sharp/LowMain.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/Trim.olean Sharp/Trim.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/Main.olean Sharp/Main.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/Pair.olean Sharp/Pair.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/Refine.olean Sharp/Refine.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/Spectrum.olean Sharp/Spectrum.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/SpectrumLift.olean Sharp/SpectrumLift.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp/Subcubic.olean Sharp/Subcubic.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Sharp.olean Sharp.lean
+PASS fresh compilation
+$ lean -j1 -DwarningAsError=true Audit.lean
+structure Sharp.Proper {V C : Type} (g : V → V → Prop) (c : V → V → C) : Prop
+number of parameters: 4
+fields:
+  Sharp.Proper.sym : ∀ {x y : V}, g x y → c x y = c y x
+  Sharp.Proper.inj : ∀ {x y z : V}, g x y → g x z → c x y = c x z → y = z
+constructor:
+  Sharp.Proper.mk {V C : Type} {g : V → V → Prop} {c : V → V → C} (sym : ∀ {x y : V}, g x y → c x y = c y x)
+    (inj : ∀ {x y z : V}, g x y → g x z → c x y = c x z → y = z) : Sharp.Proper g c
+def Sharp.Safe : {V C : Type} → (V → V → Prop) → (V → V → C) → Prop :=
+fun {V C : Type} (g : V → V → Prop) (c : V → V → C) =>
+  ∀ ⦃x y z w : V⦄, g x y → g y z → g z w → g w x → x ≠ z → y ≠ w → c x y = c z w ∨ c y z = c w x
+def Sharp.Simple : {V : Type} → (V → V → Prop) → Prop :=
+fun {V : Type} (g : V → V → Prop) => (∀ (x : V), ¬g x x) ∧ ∀ (x y : V), g x y → g y x
+def Sharp.Free : {V : Type} → (V → V → Prop) → ℕ → Prop :=
+fun {V : Type} (g : V → V → Prop) (q : ℕ) => ∃ (c : V → V → Fin q), Sharp.Proper g c ∧ Sharp.Safe g c
+def Sharp.AtMost : {V : Type} → (V → V → Prop) → ℕ → Prop :=
+fun {V : Type} (g : V → V → Prop) (d : ℕ) => ∀ (x : V) (S : Finset V), (∀ y ∈ S, g x y) → S.card ≤ d
+def Sharp.Degree : {V : Type} → (V → V → Prop) → ℕ → Prop :=
+fun {V : Type} (g : V → V → Prop) (d : ℕ) => Sharp.AtMost g d ∧ ∃ (x : V) (S : Finset V), (∀ y ∈ S, g x y) ∧ S.card = d
+def Sharp.Index : {V : Type} → (V → V → Prop) → ℕ → Prop :=
+fun {V : Type} (g : V → V → Prop) (d : ℕ) =>
+  (∃ (c : V → V → Fin d), Sharp.Proper g c) ∧ ∀ {q : ℕ} (c : V → V → Fin q), Sharp.Proper g c → d ≤ q
+def Sharp.Forces : {V : Type} → (V → V → Prop) → Prop :=
+fun {V : Type} (g : V → V → Prop) => ∀ (C : Type) (c : V → V → C), Sharp.Proper g c → ¬Sharp.Safe g c
+def Sharp.Edge : Fin 10 → Fin 10 → Prop :=
+fun (i j : Fin 10) => 10 * min ↑i ↑j + max ↑i ↑j ∈ [1, 3, 2, 12, 13, 14, 15, 23, 24, 26, 45, 47, 56, 67, 8, 38, 9, 89]
+Sharp.rev {i j : Fin 10} : Sharp.Edge i j → Sharp.Edge j i
+'Sharp.rev' depends on axioms: [propext]
+Sharp.ir (i : Fin 10) : ¬Sharp.Edge i i
+'Sharp.ir' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.cap {R : Sharp.Sites} {n q : ℕ} (h : Sharp.Exact (Sharp.board R n) q) : q ≤ n + 20 * n * n
+'Sharp.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.Old.adj : Fin 9 → Fin 9 → Prop :=
+fun (x y : Fin 9) => 10 * min ↑x ↑y + max ↑x ↑y ∈ [1, 12, 23, 34, 45, 56, 67, 7, 8, 28, 48, 68, 4, 26]
+Sharp.Old.five : Sharp.Free Sharp.Old.adj 5
+'Sharp.Old.five' depends on axioms: [propext, Quot.sound]
+Sharp.cell_relations {V C : Type} {g : V → V → Prop} {c : V → V → C} (h : Sharp.Proper g c) (s : Sharp.Safe g c)
+  (f : Fin 10 → V) (inj : Function.Injective f) (mem : ∀ (i j : Fin 10), Sharp.Edge i j → g (f i) (f j)) :
+  c (f 6) (f 7) = c (f 4) (f 5) ∧
+    c (f 8) (f 9) = c (f 4) (f 5) ∧
+      c (f 1) (f 2) = c (f 4) (f 5) ∧
+        c (f 0) (f 3) = c (f 4) (f 5) ∧
+          c (f 2) (f 6) = c (f 1) (f 5) ∧ c (f 5) (f 6) = c (f 2) (f 4) ∧ c (f 4) (f 7) = c (f 1) (f 5)
+'Sharp.cell_relations' depends on axioms: [propext, Quot.sound]
+Sharp.force {V C : Type} {g : V → V → Prop} {c : V → V → C} (h : Sharp.Proper g c) (s : Sharp.Safe g c) (f : Fin 10 → V)
+  (inj : Function.Injective f) (mem : ∀ (i j : Fin 10), Sharp.Edge i j → g (f i) (f j)) :
+  c (f 6) (f 7) = c (f 4) (f 5) ∧ c (f 8) (f 9) = c (f 4) (f 5)
+'Sharp.force' depends on axioms: [propext, Quot.sound]
+Sharp.sorted_edges (i j : Fin 10) :
+  Sharp.Edge i j →
+    i < j →
+      i = 0 ∧ j = 1 ∨
+        i = 0 ∧ j = 2 ∨
+          i = 0 ∧ j = 3 ∨
+            i = 0 ∧ j = 8 ∨
+              i = 0 ∧ j = 9 ∨
+                i = 1 ∧ j = 2 ∨
+                  i = 1 ∧ j = 3 ∨
+                    i = 1 ∧ j = 4 ∨
+                      i = 1 ∧ j = 5 ∨
+                        i = 2 ∧ j = 3 ∨
+                          i = 2 ∧ j = 4 ∨
+                            i = 2 ∧ j = 6 ∨
+                              i = 3 ∧ j = 8 ∨
+                                i = 4 ∧ j = 5 ∨ i = 4 ∧ j = 7 ∨ i = 5 ∧ j = 6 ∨ i = 6 ∧ j = 7 ∨ i = 8 ∧ j = 9
+'Sharp.sorted_edges' depends on axioms: [propext, Quot.sound]
+Sharp.six {C : Type} (c : Fin 10 → Fin 10 → C) (p : Sharp.Proper Sharp.Edge c) (s : Sharp.Safe Sharp.Edge c) :
+  ∃ (U : Finset C), U.card ≤ 5 ∧ ∀ (i j : Fin 10), Sharp.Edge i j → c i j = c 4 5 ∨ c i j ∈ U
+'Sharp.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.loc : Sharp.Ports → ℕ → ℕ → Fin 10 → Sharp.Node :=
+fun (P : Sharp.Ports) (i k : ℕ) (a : Fin 10) =>
+  if a = 9 then (9, P i k) else if a = 6 then (5, i, k) else if a = 7 then (4, i, k) else (↑a, i, k + 1)
+def Sharp.G : Sharp.Sites → Sharp.Ports → Sharp.Node → Sharp.Node → Prop :=
+fun (A : Sharp.Sites) (P : Sharp.Ports) (x y : Sharp.Node) =>
+  ∃ (i : ℕ) (k : ℕ), A i k ∧ ∃ (a : Fin 10) (b : Fin 10), Sharp.Edge a b ∧ Sharp.loc P i k a = x ∧ Sharp.loc P i k b = y
+Sharp.cell {A : Sharp.Sites} {P : Sharp.Ports} {i k : ℕ} {a b : Fin 10} (h : A i k) (e : Sharp.Edge a b) :
+  Sharp.G A P (Sharp.loc P i k a) (Sharp.loc P i k b)
+'Sharp.cell' depends on axioms: [propext]
+Sharp.meet {P : Sharp.Ports} {i j k l : ℕ} {a b : Fin 10} (h : Sharp.loc P i k a = Sharp.loc P j l b) :
+  i = j ∧ k = l ∧ a = b ∨
+    a = 9 ∧ b = 9 ∧ P i k = P j l ∨
+      i = j ∧ l = k + 1 ∧ (a = 4 ∧ b = 7 ∨ a = 5 ∧ b = 6) ∨ i = j ∧ k = l + 1 ∧ (a = 7 ∧ b = 4 ∨ a = 6 ∧ b = 5)
+'Sharp.meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.loc_inj (P : Sharp.Ports) (i k : ℕ) : Function.Injective (Sharp.loc P i k)
+'Sharp.loc_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.symmG {A : Sharp.Sites} {P : Sharp.Ports} {x y : Sharp.Node} (e : Sharp.G A P x y) : Sharp.G A P y x
+'Sharp.symmG' depends on axioms: [propext]
+Sharp.graph (A : Sharp.Sites) (P : Sharp.Ports) : Sharp.Simple (Sharp.G A P)
+'Sharp.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.store : Sharp.Ports → ℕ → ℕ → Finset Sharp.Node :=
+fun (P : Sharp.Ports) (n m : ℕ) =>
+  Finset.image (fun (p : (ℕ × ℕ) × Fin 10) => Sharp.loc P p.1.1 p.1.2 p.2)
+    ((Finset.range n ×ˢ Finset.range m) ×ˢ Finset.univ)
+Sharp.finite_graph {A : Sharp.Sites} {n m : ℕ} (bd : ∀ (i k : ℕ), A i k → i < n ∧ k < m) (P : Sharp.Ports) :
+  (Sharp.store P n m).card ≤ n * m * 10 ∧
+    ∀ (x y : Sharp.Node), Sharp.G A P x y → x ∈ Sharp.store P n m ∧ y ∈ Sharp.store P n m
+'Sharp.finite_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.ink : {C : Type} → Sharp.Map5 C → Sharp.Flag → Sharp.Flag → ℕ → ℕ → Fin 10 → Fin 10 → C :=
+fun {C : Type} (F : Sharp.Map5 C) (B U : Sharp.Flag) (i k : ℕ) (a b : Fin 10) =>
+  F i k (Sharp.paint k (B i k) (U i k) a b)
+structure Sharp.Scheme {C : Type} (A : Sharp.Sites) (P : Sharp.Ports) (F : Sharp.Map5 C) (B U : Sharp.Flag) : Prop
+number of parameters: 6
+fields:
+  Sharp.Scheme.inj : ∀ (i k : ℕ), Function.Injective (F i k)
+  Sharp.Scheme.link : ∀ (i k : ℕ), A i k → A i (k + 1) → F i k = F i (k + 1) ∧ (k % 4 = 1 → B i k = B i (k + 1))
+  Sharp.Scheme.diff : ∀ (i k j l : ℕ),
+      A i k →
+        A j l →
+          P i k = P j l →
+            i ≠ j ∨ k ≠ l →
+              ∀ (a b : Fin 10), Sharp.Edge 9 a → Sharp.Edge 9 b → Sharp.ink F B U i k 9 a ≠ Sharp.ink F B U j l 9 b
+constructor:
+  Sharp.Scheme.mk {C : Type} {A : Sharp.Sites} {P : Sharp.Ports} {F : Sharp.Map5 C} {B U : Sharp.Flag}
+    (inj : ∀ (i k : ℕ), Function.Injective (F i k))
+    (link : ∀ (i k : ℕ), A i k → A i (k + 1) → F i k = F i (k + 1) ∧ (k % 4 = 1 → B i k = B i (k + 1)))
+    (diff :
+      ∀ (i k j l : ℕ),
+        A i k →
+          A j l →
+            P i k = P j l →
+              i ≠ j ∨ k ≠ l →
+                ∀ (a b : Fin 10), Sharp.Edge 9 a → Sharp.Edge 9 b → Sharp.ink F B U i k 9 a ≠ Sharp.ink F B U j l 9 b) :
+    Sharp.Scheme A P F B U
+def Sharp.Matches : {C : Type} →
+  Sharp.Sites → Sharp.Ports → Sharp.Map5 C → Sharp.Flag → Sharp.Flag → (Sharp.Node → Sharp.Node → C) → Prop :=
+fun {C : Type} (A : Sharp.Sites) (P : Sharp.Ports) (F : Sharp.Map5 C) (B U : Sharp.Flag)
+    (c : Sharp.Node → Sharp.Node → C) =>
+  ∀ ⦃i k : ℕ⦄,
+    A i k → ∀ ⦃a b : Fin 10⦄, Sharp.Edge a b → c (Sharp.loc P i k a) (Sharp.loc P i k b) = Sharp.ink F B U i k a b
+Sharp.glue {C : Type} {A : Sharp.Sites} {P : Sharp.Ports} {F : Sharp.Map5 C} {B U : Sharp.Flag}
+  (s : Sharp.Scheme A P F B U) :
+  ∃ (c : Sharp.Node → Sharp.Node → C), Sharp.Proper (Sharp.G A P) c ∧ Sharp.Matches A P F B U c
+'Sharp.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.avoid {C : Type} {A : Sharp.Sites} {P : Sharp.Ports} {F : Sharp.Map5 C} {B : Sharp.Flag}
+  {c : Sharp.Node → Sharp.Node → C} (mat : Sharp.Matches A P F B (fun (x x : ℕ) => false) c) :
+  Sharp.Safe (Sharp.G A P) c
+'Sharp.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.Exact : {V : Type} → (V → V → Prop) → ℕ → Prop :=
+fun {V : Type} (g : V → V → Prop) (q : ℕ) =>
+  ∃ (c : V → V → Fin q), Sharp.Proper g c ∧ Sharp.Safe g c ∧ ∀ (a : Fin q), ∃ (x : V) (y : V), g x y ∧ c x y = a
+Sharp.interpolate {V D : Type} {g : V → V → Prop} {q : ℕ} {c : V → V → Fin q} {d : V → V → D} (p : Sharp.Proper g c)
+  (r : Sharp.Proper g d) (s : Sharp.Safe g d) (co : ∀ (x y z w : V), g x y → g z w → d x y = d z w → c x y = c z w)
+  (fin : ∃ (S : Finset V), ∀ (x y : V), g x y → x ∈ S ∧ y ∈ S)
+  (big : ∃ (S : Finset D), q ≤ S.card ∧ ∀ a ∈ S, ∃ (x : V) (y : V), g x y ∧ d x y = a) : Sharp.Exact g q
+'Sharp.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.Lift.project {T V : Type} {t : List (T × T)} {g : V → V → Prop} {S : Finset V} {k : ℕ}
+  (ht : Sharp.Lift.Sprout t k) (sg : Sharp.Simple g) (h : Sharp.Lift.Branch V k → Sharp.Lift.Branch V k → Prop)
+  (sh : Sharp.Simple h) (sub : ∀ (x y : Sharp.Lift.Branch V k), h x y → Sharp.Lift.Tree g S k x y)
+  (hf : Sharp.Lift.ForcesOf t h) : Sharp.Forces fun (x y : V) => h (Sharp.Lift.root k x) (Sharp.Lift.root k y) ∧ g x y
+'Sharp.Lift.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.Lift.forced {T V : Type} {t : List (T × T)} {g : V → V → Prop} {S : Finset V} {k : ℕ} (ht : Sharp.Lift.Sprout t k)
+  (sg : Sharp.Simple g) (sp : ∀ (x y : V), g x y → x ∈ S ∧ y ∈ S) :
+  Sharp.Lift.ForcesOf t (Sharp.Lift.Tree g S k) ↔ Sharp.Forces g
+'Sharp.Lift.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.Lift.feasible {T V : Type} {t : List (T × T)} {g : V → V → Prop} {S : Finset V} {k d : ℕ}
+  (ht : Sharp.Lift.Sprout t k) (sg : Sharp.Simple g) (sp : ∀ (x y : V), g x y → x ∈ S ∧ y ∈ S) (deg : Sharp.Degree g d)
+  (idx : Sharp.Index g d) (hd : 1 ≤ d) (q : ℕ) :
+  Sharp.Lift.FreeOf t (Sharp.Lift.Tree g S k) q ↔ Sharp.Lift.bound d k ≤ q ∧ Sharp.Free g q
+'Sharp.Lift.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.Lift.transfer {T V : Type} {t : List (T × T)} {g : V → V → Prop} {k d : ℕ} (ht : Sharp.Lift.Sprout t k)
+  (sg : Sharp.Simple g) (fin : ∃ (S : Finset V), ∀ (x y : V), g x y → x ∈ S ∧ y ∈ S) (deg : Sharp.Degree g d)
+  (idx : Sharp.Index g d) (hd : 1 ≤ d) :
+  ∃ (W : Type) (G : W → W → Prop),
+    Sharp.Simple G ∧
+      (∃ (F : Finset W), ∀ (x y : W), G x y → x ∈ F ∧ y ∈ F) ∧
+        Sharp.Degree G (Sharp.Lift.bound d k) ∧
+          Sharp.Index G (Sharp.Lift.bound d k) ∧
+            (∀ (q : ℕ), Sharp.Lift.FreeOf t G q ↔ Sharp.Lift.bound d k ≤ q ∧ Sharp.Free g q) ∧
+              (Sharp.Lift.ForcesOf t G ↔ Sharp.Forces g) ∧
+                ∃ (ι : V → W),
+                  Function.Injective ι ∧
+                    (∀ (x y : V), g x y → G (ι x) (ι y)) ∧
+                      ∀ (h : W → W → Prop),
+                        Sharp.Simple h →
+                          (∀ (x y : W), h x y → G x y) →
+                            Sharp.Lift.ForcesOf t h → Sharp.Forces fun (x y : V) => h (ι x) (ι y) ∧ g x y
+'Sharp.Lift.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.Lift.ink : {V C : Type} →
+  {k : ℕ} →
+    (V → V → C) → (Sharp.Lift.Branch V k → Sharp.Lift.Slot k → C) → Sharp.Lift.Branch V k → Sharp.Lift.Branch V k → C :=
+fun {V C : Type} {k : ℕ} (c : V → V → C) (p : Sharp.Lift.Branch V k → Sharp.Lift.Slot k → C)
+    (x y : Sharp.Lift.Branch V k) =>
+  if Sharp.Lift.depth x < Sharp.Lift.depth y then Sharp.Lift.entering✝ c p y
+  else if Sharp.Lift.depth y < Sharp.Lift.depth x then Sharp.Lift.entering✝ c p x else c x.1 y.1
+Sharp.Lift.on_root {V C : Type} {k : ℕ} {c : V → V → C} {p : Sharp.Lift.Branch V k → Sharp.Lift.Slot k → C} (x y : V) :
+  Sharp.Lift.ink c p (Sharp.Lift.root k x) (Sharp.Lift.root k y) = c x y
+'Sharp.Lift.on_root' does not depend on any axioms
+Sharp.Lift.ink_proper {V C : Type} {k : ℕ} {g : V → V → Prop} {S : Finset V} {c : V → V → C}
+  {p : Sharp.Lift.Branch V k → Sharp.Lift.Slot k → C} (hc : Sharp.Proper g c)
+  (hi : ∀ (x : Sharp.Lift.Branch V k), Function.Injective (p x))
+  (hr : ∀ (a b : V) (i : Sharp.Lift.Slot k), g a b → c a b ≠ p (Sharp.Lift.root k a) i)
+  (hb : ∀ (x : Sharp.Lift.Branch V k) (i j : Sharp.Lift.Slot k), p x i ≠ p (Sharp.Lift.kid x i) j) :
+  Sharp.Proper (Sharp.Lift.Tree g S k) (Sharp.Lift.ink c p)
+'Sharp.Lift.ink_proper' depends on axioms: [propext, Quot.sound]
+Sharp.Lift.unrestricted {V C : Type} {g : V → V → Prop} {c : V → V → C} (sg : Sharp.Simple g) (hc : Sharp.Proper g c)
+  (hs : Sharp.Safe g c) (S : Finset V) (k : ℕ) :
+  ∃ (q : Sharp.Lift.Branch V k → Sharp.Lift.Branch V k → C ⊕ Sharp.Lift.Branch V k),
+    Sharp.Proper (Sharp.Lift.Tree g S k) q ∧ Sharp.Safe (Sharp.Lift.Tree g S k) q
+'Sharp.Lift.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.Lift.bound : ℕ → ℕ → ℕ :=
+fun (d k : ℕ) => d + k + 4
+Sharp.Lift.extend {V : Type} {k d q : ℕ} {g : V → V → Prop} {S : Finset V} {c : V → V → Fin q} (hp : Sharp.Proper g c)
+  (sp : ∀ (x y : V), g x y → x ∈ S ∧ y ∈ S) (hd : Sharp.AtMost g d) (hd1 : 1 ≤ d) (hq : Sharp.Lift.bound d k ≤ q) :
+  ∃ (b : Sharp.Lift.Branch V k → Sharp.Lift.Branch V k → Fin q),
+    Sharp.Proper (Sharp.Lift.Tree g S k) b ∧ ∀ (x y : V), b (Sharp.Lift.root k x) (Sharp.Lift.root k y) = c x y
+'Sharp.Lift.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.Lift.palette_bound {V : Type} {q : ℕ} {g : V → V → Prop} {c : V → V → Fin q} (hp : Sharp.Proper g c) :
+  Sharp.AtMost g q
+'Sharp.Lift.palette_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.Lift.parameters {V : Type} {d : ℕ} {g : V → V → Prop} {S : Finset V} (sp : ∀ (x y : V), g x y → x ∈ S ∧ y ∈ S)
+  (deg : Sharp.Degree g d) (idx : Sharp.Index g d) (hd : 1 ≤ d) (k : ℕ) :
+  Sharp.Degree (Sharp.Lift.Tree g S k) (Sharp.Lift.bound d k) ∧
+    Sharp.Index (Sharp.Lift.Tree g S k) (Sharp.Lift.bound d k)
+'Sharp.Lift.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.Lift.ExactOf : {T V : Type} → List (T × T) → (V → V → Prop) → ℕ → Prop :=
+fun {T V : Type} (t : List (T × T)) (g : V → V → Prop) (q : ℕ) =>
+  ∃ (c : V → V → Fin q),
+    Sharp.Proper g c ∧ ¬Sharp.Lift.Rainbow t g c ∧ ∀ (a : Fin q), ∃ (x : V) (y : V), g x y ∧ c x y = a
+Sharp.Lift.exact_lift {T V : Type} {k d : ℕ} {g : V → V → Prop} {S : Finset V} {t : List (T × T)}
+  (ht : Sharp.Lift.Sprout t k) (sg : Sharp.Simple g) (sp : ∀ (x y : V), g x y → x ∈ S ∧ y ∈ S) (deg : Sharp.Degree g d)
+  (idx : Sharp.Index g d) (hd : 1 ≤ d) (q : ℕ) :
+  Sharp.Lift.ExactOf t (Sharp.Lift.Tree g S k) q ↔
+    Sharp.Lift.bound d k ≤ q ∧ ∃ a ≤ q, Sharp.Exact g a ∧ q ≤ a + Sharp.Lift.newEdges S k
+'Sharp.Lift.exact_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.Lift.words : {V : Type} → Finset V → (k : ℕ) → ℕ → Finset (Sharp.Lift.Branch V k) :=
+fun {V : Type} (S : Finset V) (k t : ℕ) =>
+  Nat.rec (Finset.image (Sharp.Lift.root k) S)
+    (fun (x : ℕ) (F : Finset (Sharp.Lift.Branch V k)) =>
+      Finset.image (Sharp.Lift.root k) S ∪
+        Finset.image (fun (p : Sharp.Lift.Branch V k × Sharp.Lift.Slot k) => Sharp.Lift.kid p.1 p.2) (F ×ˢ Finset.univ))
+    t
+Sharp.Lift.word_iff {V : Type} {k : ℕ} {S : Finset V} (x : Sharp.Lift.Branch V k) (m : ℕ) :
+  x ∈ Sharp.Lift.words S k m ↔ x.1 ∈ S ∧ Sharp.Lift.depth x ≤ m
+'Sharp.Lift.word_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.Lift.words_card {V : Type} (S : Finset V) (k m : ℕ) :
+  (Sharp.Lift.words S k m).card = S.card * ∑ i ∈ Finset.range (m + 1), (k + 4) ^ i
+'Sharp.Lift.words_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.Lift.added : {V : Type} → Finset V → (k : ℕ) → Finset (Sharp.Lift.Branch V k × Sharp.Lift.Slot k) :=
+fun {V : Type} (S : Finset V) (k : ℕ) => Sharp.Lift.words S k k ×ˢ Finset.univ
+def Sharp.Lift.newEdges : {V : Type} → Finset V → ℕ → ℕ :=
+fun {V : Type} (S : Finset V) (k : ℕ) => S.card * ∑ i ∈ Finset.range (k + 1), (k + 4) ^ (i + 1)
+Sharp.Lift.added_card {V : Type} (S : Finset V) (k : ℕ) : (Sharp.Lift.added S k).card = Sharp.Lift.newEdges S k
+'Sharp.Lift.added_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.Lift.added_iff {V : Type} {k : ℕ} {S : Finset V} (x : Sharp.Lift.Branch V k) (i : Sharp.Lift.Slot k) :
+  (x, i) ∈ Sharp.Lift.added S k ↔ x.1 ∈ S ∧ Sharp.Lift.depth x ≤ k
+'Sharp.Lift.added_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.Lift.lift_interval {T V : Type} {k d : ℕ} {g : V → V → Prop} {S : Finset V} {t : List (T × T)}
+  (ht : Sharp.Lift.Sprout t k) (sg : Sharp.Simple g) (sp : ∀ (x y : V), g x y → x ∈ S ∧ y ∈ S) (deg : Sharp.Degree g d)
+  (idx : Sharp.Index g d) (hd : 1 ≤ d) {l u : ℕ} (interval : ∀ (a : ℕ), Sharp.Exact g a ↔ l ≤ a ∧ a ≤ u) (lu : l ≤ u)
+  (q : ℕ) :
+  Sharp.Lift.ExactOf t (Sharp.Lift.Tree g S k) q ↔ max (Sharp.Lift.bound d k) l ≤ q ∧ q ≤ u + Sharp.Lift.newEdges S k
+'Sharp.Lift.lift_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.Lift.lift_no_gap {T V : Type} {k d : ℕ} {g : V → V → Prop} {S : Finset V} {t : List (T × T)}
+  (ht : Sharp.Lift.Sprout t k) (sg : Sharp.Simple g) (sp : ∀ (x y : V), g x y → x ∈ S ∧ y ∈ S) (deg : Sharp.Degree g d)
+  (idx : Sharp.Index g d) (hd : 1 ≤ d) (small : d ≤ 2 * ∑ i ∈ Finset.range (k + 1), (k + 4) ^ (i + 1)) {l u q : ℕ}
+  (lo : Sharp.Lift.ExactOf t (Sharp.Lift.Tree g S k) l) (hi : Sharp.Lift.ExactOf t (Sharp.Lift.Tree g S k) u)
+  (lq : l ≤ q) (qu : q ≤ u) : Sharp.Lift.ExactOf t (Sharp.Lift.Tree g S k) q
+'Sharp.Lift.lift_no_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.Lift.ring : List (Fin 4 × Fin 4) :=
+[(0, 1), (1, 2), (2, 3), (3, 0)]
+def Sharp.Lift.attach : {T : Type} → List (T × T) → T → List (Option T × Option T) :=
+fun {T : Type} (t : List (T × T)) (a : T) => (some a, none) :: List.map (fun (e : T × T) => (some e.1, some e.2)) t
+inductive Sharp.Lift.Sprout : {T : Type} → List (T × T) → ℕ → Prop
+number of parameters: 0
+constructors:
+Sharp.Lift.Sprout.base : Sharp.Lift.Sprout Sharp.Lift.ring 0
+Sharp.Lift.Sprout.add : ∀ {T : Type} {t : List (T × T)} {m : ℕ},
+  Sharp.Lift.Sprout t m → ∀ (a : T), Sharp.Lift.Sprout (Sharp.Lift.attach t a) (m + 1)
+def Sharp.Lift.colours : {T V C : Type} → List (T × T) → (T → V) → (V → V → C) → List C :=
+fun {T V C : Type} (t : List (T × T)) (f : T → V) (c : V → V → C) => List.map (fun (e : T × T) => c (f e.1) (f e.2)) t
+def Sharp.Lift.CopyOn : {T V C : Type} → List (T × T) → (V → V → Prop) → (V → V → C) → (T → V) → Prop :=
+fun {T V C : Type} (t : List (T × T)) (g : V → V → Prop) (c : V → V → C) (f : T → V) =>
+  Function.Injective f ∧ (∀ e ∈ t, g (f e.1) (f e.2)) ∧ (Sharp.Lift.colours t f c).Nodup
+def Sharp.Lift.Rainbow : {T V C : Type} → List (T × T) → (V → V → Prop) → (V → V → C) → Prop :=
+fun {T V C : Type} (t : List (T × T)) (g : V → V → Prop) (c : V → V → C) => ∃ (f : T → V), Sharp.Lift.CopyOn t g c f
+def Sharp.Lift.FreeOf : {T V : Type} → List (T × T) → (V → V → Prop) → ℕ → Prop :=
+fun {T V : Type} (t : List (T × T)) (g : V → V → Prop) (q : ℕ) =>
+  ∃ (c : V → V → Fin q), Sharp.Proper g c ∧ ¬Sharp.Lift.Rainbow t g c
+def Sharp.Lift.ForcesOf : {T V : Type} → List (T × T) → (V → V → Prop) → Prop :=
+fun {T V : Type} (t : List (T × T)) (g : V → V → Prop) =>
+  ∀ (C : Type) (c : V → V → C), Sharp.Proper g c → Sharp.Lift.Rainbow t g c
+Sharp.Lift.size {T : Type} {m : ℕ} {t : List (T × T)} (ht : Sharp.Lift.Sprout t m) : t.length = m + 4
+'Sharp.Lift.size' depends on axioms: [propext]
+Sharp.Lift.incident {T : Type} {m : ℕ} {t : List (T × T)} (ht : Sharp.Lift.Sprout t m) (x : T) :
+  ∃ e ∈ t, e.1 = x ∨ e.2 = x
+'Sharp.Lift.incident' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.Lift.restrict_leaf {T V C : Type} {t : List (T × T)} {g : V → V → Prop} {c : V → V → C} {a : T}
+  (h : Sharp.Lift.Rainbow (Sharp.Lift.attach t a) g c) : Sharp.Lift.Rainbow t g c
+'Sharp.Lift.restrict_leaf' depends on axioms: [propext, Quot.sound]
+Sharp.Lift.safe_avoids {T V C : Type} {m : ℕ} {t : List (T × T)} {g : V → V → Prop} {c : V → V → C}
+  (ht : Sharp.Lift.Sprout t m) (s : Sharp.Safe g c) : ¬Sharp.Lift.Rainbow t g c
+'Sharp.Lift.safe_avoids' depends on axioms: [propext, Quot.sound]
+Sharp.Lift.ring_copy {V C : Type} {g : V → V → Prop} {c : V → V → C} (sg : Sharp.Simple g) (p : Sharp.Proper g c)
+  (hn : ¬Sharp.Safe g c) : Sharp.Lift.Rainbow Sharp.Lift.ring g c
+'Sharp.Lift.ring_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.Lift.retract {T V C : Type} {k : ℕ} {t : List (T × T)} {g : V → V → Prop} {S : Finset V}
+  {p : Sharp.Lift.Branch V k → Sharp.Lift.Branch V k → C} (ht : Sharp.Lift.Sprout t k) (sg : Sharp.Simple g)
+  (sp : ∀ (x y : V), g x y → x ∈ S ∧ y ∈ S) (hp : Sharp.Proper (Sharp.Lift.Tree g S k) p)
+  (hn : ¬Sharp.Lift.Rainbow t (Sharp.Lift.Tree g S k) p) :
+  Sharp.Safe g fun (x y : V) => p (Sharp.Lift.root k x) (Sharp.Lift.root k y)
+'Sharp.Lift.retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.Lift.root : {V : Type} → (k : ℕ) → V → Sharp.Lift.Branch V k :=
+fun {V : Type} (k : ℕ) (v : V) => (v, [])
+def Sharp.Lift.kid : {V : Type} → {k : ℕ} → Sharp.Lift.Branch V k → Sharp.Lift.Slot k → Sharp.Lift.Branch V k :=
+fun {V : Type} {k : ℕ} (x : Sharp.Lift.Branch V k) (i : Sharp.Lift.Slot k) => (x.1, i :: x.2)
+def Sharp.Lift.depth : {V : Type} → {k : ℕ} → Sharp.Lift.Branch V k → ℕ :=
+fun {V : Type} {k : ℕ} (x : Sharp.Lift.Branch V k) => x.2.length
+def Sharp.Lift.Tree : {V : Type} →
+  (V → V → Prop) → Finset V → (k : ℕ) → Sharp.Lift.Branch V k → Sharp.Lift.Branch V k → Prop :=
+fun {V : Type} (g : V → V → Prop) (S : Finset V) (k : ℕ) (x y : Sharp.Lift.Branch V k) =>
+  (∃ (a : V) (b : V), x = Sharp.Lift.root k a ∧ y = Sharp.Lift.root k b ∧ g a b) ∨
+    (∃ (i : Sharp.Lift.Slot k), y = Sharp.Lift.kid x i ∧ x.1 ∈ S ∧ Sharp.Lift.depth x ≤ k) ∨
+      ∃ (i : Sharp.Lift.Slot k), x = Sharp.Lift.kid y i ∧ y.1 ∈ S ∧ Sharp.Lift.depth y ≤ k
+Sharp.Lift.root_inj {V : Type} {k : ℕ} : Function.Injective (Sharp.Lift.root k)
+'Sharp.Lift.root_inj' does not depend on any axioms
+Sharp.Lift.core {V : Type} {k : ℕ} {g : V → V → Prop} {S : Finset V} {a b : V} (e : g a b) :
+  Sharp.Lift.Tree g S k (Sharp.Lift.root k a) (Sharp.Lift.root k b)
+'Sharp.Lift.core' depends on axioms: [propext, Quot.sound]
+Sharp.Lift.child {V : Type} {k : ℕ} {g : V → V → Prop} {S : Finset V} {x : Sharp.Lift.Branch V k} (hx : x.1 ∈ S)
+  (hd : Sharp.Lift.depth x ≤ k) (i : Sharp.Lift.Slot k) : Sharp.Lift.Tree g S k x (Sharp.Lift.kid x i)
+'Sharp.Lift.child' depends on axioms: [propext, Quot.sound]
+Sharp.Lift.kid_inj {V : Type} {k : ℕ} {x y : Sharp.Lift.Branch V k} {i j : Sharp.Lift.Slot k}
+  (e : Sharp.Lift.kid x i = Sharp.Lift.kid y j) : x = y ∧ i = j
+'Sharp.Lift.kid_inj' depends on axioms: [propext]
+Sharp.Lift.deeper {V : Type} {k : ℕ} (x : Sharp.Lift.Branch V k) (i : Sharp.Lift.Slot k) :
+  Sharp.Lift.depth (Sharp.Lift.kid x i) = Sharp.Lift.depth x + 1
+'Sharp.Lift.deeper' does not depend on any axioms
+Sharp.Lift.tree_simple {V : Type} {k : ℕ} {g : V → V → Prop} {S : Finset V} (sg : Sharp.Simple g) :
+  Sharp.Simple (Sharp.Lift.Tree g S k)
+'Sharp.Lift.tree_simple' depends on axioms: [propext, Quot.sound]
+Sharp.Lift.at_root {V : Type} {k : ℕ} {g : V → V → Prop} {S : Finset V} {a : V} {y : Sharp.Lift.Branch V k}
+  (e : Sharp.Lift.Tree g S k (Sharp.Lift.root k a) y) :
+  (∃ (b : V), y = Sharp.Lift.root k b ∧ g a b) ∨ ∃ (i : Sharp.Lift.Slot k), y = Sharp.Lift.kid (Sharp.Lift.root k a) i
+'Sharp.Lift.at_root' depends on axioms: [propext, Quot.sound]
+Sharp.Lift.at_kid {V : Type} {k : ℕ} {g : V → V → Prop} {S : Finset V} {x y : Sharp.Lift.Branch V k}
+  {i : Sharp.Lift.Slot k} (e : Sharp.Lift.Tree g S k (Sharp.Lift.kid x i) y) :
+  y = x ∨ ∃ (j : Sharp.Lift.Slot k), y = Sharp.Lift.kid (Sharp.Lift.kid x i) j
+'Sharp.Lift.at_kid' depends on axioms: [propext, Quot.sound]
+Sharp.Lift.base_edge {V : Type} {k : ℕ} {g : V → V → Prop} {S : Finset V} {a b : V}
+  (e : Sharp.Lift.Tree g S k (Sharp.Lift.root k a) (Sharp.Lift.root k b)) : g a b
+'Sharp.Lift.base_edge' depends on axioms: [propext, Quot.sound]
+Sharp.Lift.tree_safe {V C : Type} {k : ℕ} {g : V → V → Prop} {S : Finset V}
+  {c : Sharp.Lift.Branch V k → Sharp.Lift.Branch V k → C} (sg : Sharp.Simple g)
+  (hs : Sharp.Safe g fun (x y : V) => c (Sharp.Lift.root k x) (Sharp.Lift.root k y)) :
+  Sharp.Safe (Sharp.Lift.Tree g S k) c
+'Sharp.Lift.tree_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.Lift.tree_finite {V : Type} {g : V → V → Prop} {S : Finset V} (sp : ∀ (x y : V), g x y → x ∈ S ∧ y ∈ S) (k : ℕ) :
+  ∃ (F : Finset (Sharp.Lift.Branch V k)), ∀ (x y : Sharp.Lift.Branch V k), Sharp.Lift.Tree g S k x y → x ∈ F ∧ y ∈ F
+'Sharp.Lift.tree_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.Block : Sharp.Ports → ℕ → ℕ → Sharp.Node → Sharp.Node → Prop :=
+fun (P : Sharp.Ports) (i k : ℕ) (x y : Sharp.Node) =>
+  ∃ (a : Fin 10) (b : Fin 10), Sharp.Edge a b ∧ Sharp.loc P i k a = x ∧ Sharp.loc P i k b = y
+Sharp.local_square {A : Sharp.Sites} {P : Sharp.Ports} {x y z w : Sharp.Node} (e : Sharp.G A P x y)
+  (f : Sharp.G A P y z) (d : Sharp.G A P z w) (r : Sharp.G A P w x) (nx : x ≠ z) (ny : y ≠ w) :
+  ∃ (i : ℕ) (k : ℕ),
+    A i k ∧ Sharp.Block P i k x y ∧ Sharp.Block P i k y z ∧ Sharp.Block P i k z w ∧ Sharp.Block P i k w x
+'Sharp.local_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.back : ℕ → Sharp.Slot → ℕ × ℕ :=
+fun (m : ℕ) (s : Sharp.Slot) => if s = (0, 0) then (0, m) else if s = (0, m) then (0, 0) else s
+Sharp.reverse_back (m : ℕ) : Function.Involutive (Sharp.back m)
+'Sharp.reverse_back' depends on axioms: [propext]
+def Sharp.strip : ℕ → Sharp.Sites :=
+fun (m i k : ℕ) => i = 0 ∧ k < 4 * (m + 1)
+def Sharp.loopGraph : ℕ → Sharp.Node → Sharp.Node → Prop :=
+fun (m : ℕ) => Sharp.G (Sharp.strip m) (Sharp.pin (Sharp.back m))
+Sharp.closed {m : ℕ} (hm : 0 < m) :
+  Sharp.Simple (Sharp.loopGraph m) ∧
+    (∃ (S : Finset Sharp.Node), ∀ (x y : Sharp.Node), Sharp.loopGraph m x y → x ∈ S ∧ y ∈ S) ∧
+      Sharp.Degree (Sharp.loopGraph m) 5 ∧ Sharp.Index (Sharp.loopGraph m) 5 ∧ Sharp.Forces (Sharp.loopGraph m)
+'Sharp.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.long (N : ℕ) (g : Sharp.Node → Sharp.Node → Prop) (S : Finset Sharp.Node) :
+  Sharp.Simple g →
+    ∀ (sub : ∀ (x y : Sharp.Node), g x y → Sharp.loopGraph (N + 1) x y)
+      (sp : ∀ (x y : Sharp.Node), g x y → x ∈ S ∧ y ∈ S) (hf : Sharp.Forces g), N < S.card
+'Sharp.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Low.Subcubic {V : Type} (g : V → V → Prop) : Prop
+number of parameters: 2
+fields:
+  Low.Subcubic.irr : ∀ (x : V), ¬g x x
+  Low.Subcubic.rev : ∀ {x y : V}, g x y → g y x
+  Low.Subcubic.deg : ∀ (x : V) (T : Finset V), (∀ y ∈ T, g x y) → T.card ≤ 3
+constructor:
+  Low.Subcubic.mk {V : Type} {g : V → V → Prop} (irr : ∀ (x : V), ¬g x x) (rev : ∀ {x y : V}, g x y → g y x)
+    (deg : ∀ (x : V) (T : Finset V), (∀ y ∈ T, g x y) → T.card ≤ 3) : Low.Subcubic g
+structure Low.Quad {V : Type} (g : V → V → Prop) (x y z w : V) : Prop
+number of parameters: 6
+fields:
+  Low.Quad.a : g x y
+  Low.Quad.b : g y z
+  Low.Quad.c : g z w
+  Low.Quad.d : g w x
+  Low.Quad.e : x ≠ z
+  Low.Quad.f : y ≠ w
+constructor:
+  Low.Quad.mk {V : Type} {g : V → V → Prop} {x y z w : V} (a : g x y) (b : g y z) (c : g z w) (d : g w x) (e : x ≠ z)
+    (f : y ≠ w) : Low.Quad g x y z w
+Low.Quad.rot {V : Type} {g : V → V → Prop} {x y z w : V} (q : Low.Quad g x y z w) : Low.Quad g y z w x
+'Low.Quad.rot' does not depend on any axioms
+Low.Quad.flip {V : Type} {g : V → V → Prop} {x y z w : V} (q : Low.Quad g x y z w) (h : Low.Subcubic g) :
+  Low.Quad g y x w z
+'Low.Quad.flip' depends on axioms: [propext, Quot.sound]
+Low.Subcubic.sep {V : Type} {g : V → V → Prop} {x y : V} (h : Low.Subcubic g) (e : g x y) : x ≠ y
+'Low.Subcubic.sep' depends on axioms: [propext, Quot.sound]
+Low.Subcubic.full {V : Type} {g : V → V → Prop} {x y z w : V} (h : Low.Subcubic g) {t : V} (a : g t x) (b : g t y)
+  (c : g t z) (d : x ≠ y) (e : x ≠ z) (f : y ≠ z) (i : g t w) : w = x ∨ w = y ∨ w = z
+'Low.Subcubic.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Low.Subcubic.extra {V : Type} {g : V → V → Prop} {x y z w : V} (h : Low.Subcubic g) {t : V} (a : g t x) (b : g t y)
+  (d : x ≠ y) (c : g t z) (i : g t w) (zx : z ≠ x) (zy : z ≠ y) (wx : w ≠ x) (wy : w ≠ y) : w = z
+'Low.Subcubic.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Low.Nice {V : Type} (g : V → V → Prop) (c : V → V → Fin 5) : Prop
+number of parameters: 3
+fields:
+  Low.Nice.sym : ∀ {x y : V}, g x y → c x y = c y x
+  Low.Nice.inj : ∀ {x y z : V}, g x y → g x z → c x y = c x z → y = z
+  Low.Nice.sq : ∀ {x y z w : V}, Low.Quad g x y z w → c x y = c z w ∨ c y z = c w x
+constructor:
+  Low.Nice.mk {V : Type} {g : V → V → Prop} {c : V → V → Fin 5} (sym : ∀ {x y : V}, g x y → c x y = c y x)
+    (inj : ∀ {x y z : V}, g x y → g x z → c x y = c x z → y = z)
+    (sq : ∀ {x y z w : V}, Low.Quad g x y z w → c x y = c z w ∨ c y z = c w x) : Low.Nice g c
+def Low.Colors : {V : Type} → (V → V → Prop) → Prop :=
+fun {V : Type} (g : V → V → Prop) => ∃ (c : V → V → Fin 5), Low.Nice g c
+def Low.Smaller : {V : Type} → (V → V → Prop) → Prop :=
+fun {V : Type} (g : V → V → Prop) =>
+  ∀ (r : V → V → Prop),
+    (∀ (x y : V), r x y → g x y) → (∀ (x y : V), r x y → r y x) → (∃ (x : V) (y : V), g x y ∧ ¬r x y) → Low.Colors r
+def Low.Covered : {V : Type} → (V → V → Prop) → Prop :=
+fun {V : Type} (g : V → V → Prop) => ∀ ⦃x y : V⦄, g x y → ∃ (z : V) (w : V), Low.Quad g x y z w
+Low.three_repeat (a b c d : Fin 3) (ab : a ≠ b) (bc : b ≠ c) (cd : c ≠ d) (da : d ≠ a) : a = c ∨ b = d
+'Low.three_repeat' depends on axioms: [propext, Quot.sound]
+Low.block {V : Type} {g : V → V → Prop} {x y : V} (h : Low.Subcubic g) (ih : Low.Smaller g) (S : V → Prop)
+  (f : V → V → Fin 3) (one : S x) (edge : g x y) (cl : ∀ {a b : V}, S a → g a b → S b)
+  (sy : ∀ {a b : V}, S a → g a b → f a b = f b a) (ri : ∀ {a b d : V}, S a → g a b → g a d → f a b = f a d → b = d) :
+  Low.Colors g
+'Low.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Low.Belt {V : Type} (g : V → V → Prop) (P B : V → Prop) : Prop
+number of parameters: 4
+fields:
+  Low.Belt.disj : ∀ {x : V}, P x → ¬B x
+  Low.Belt.right : ∀ {x y : V}, P x → g x y → B y
+  Low.Belt.two : ∀ {y : V}, B y → ∃ (x : V) (z : V), P x ∧ P z ∧ x ≠ z ∧ g y x ∧ g y z
+constructor:
+  Low.Belt.mk {V : Type} {g : V → V → Prop} {P B : V → Prop} (disj : ∀ {x : V}, P x → ¬B x)
+    (right : ∀ {x y : V}, P x → g x y → B y)
+    (two : ∀ {y : V}, B y → ∃ (x : V) (z : V), P x ∧ P z ∧ x ≠ z ∧ g y x ∧ g y z) : Low.Belt g P B
+def Low.Belt.left : {V : Type} → (V → V → Prop) → (V → Prop) → (V → Prop) → V → Prop :=
+fun {V : Type} (g : V → V → Prop) (P B : V → Prop) (x : V) => P x ∨ ∃ (y : V), B y ∧ g x y
+Low.Belt.other {V : Type} {g : V → V → Prop} {P B : V → Prop} {x y z : V} (b : Low.Belt g P B) (h : Low.Subcubic g)
+  (hy : B y) (e : g x y) (nx : ¬P x) (i : g y z) (nz : z ≠ x) : P z
+'Low.Belt.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+Low.Belt.second {V : Type} {g : V → V → Prop} {P B : V → Prop} {x y : V} (b : Low.Belt g P B) (h : Low.Subcubic g)
+  (co : Low.Covered g) (hy : B y) (e : g x y) (nx : ¬P x) : ∃ (z : V), B z ∧ y ≠ z ∧ g x z
+'Low.Belt.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+Low.Belt.separate {V : Type} {g : V → V → Prop} {P B : V → Prop} {x : V} (b : Low.Belt g P B) (h : Low.Subcubic g)
+  (co : Low.Covered g) (hx : Low.Belt.left g P B x) : ¬B x
+'Low.Belt.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Low.Belt.closed {V : Type} {g : V → V → Prop} {P B : V → Prop} {x z : V} (b : Low.Belt g P B) (h : Low.Subcubic g)
+  (co : Low.Covered g) (hx : Low.Belt.left g P B x) (i : g x z) : B z
+'Low.Belt.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Low.Belt.color {V : Type} {g : V → V → Prop} {P B : V → Prop} {x y : V} (b : Low.Belt g P B) (h : Low.Subcubic g)
+  (ih : Low.Smaller g) (co : Low.Covered g) (px : P x) (e : g x y) (f : V → V → Fin 3)
+  (l : ∀ {t u v : V}, Low.Belt.left g P B t → B u → B v → g t u → g t v → f t u = f t v → u = v)
+  (r : ∀ {t u v : V}, B t → g t u → g t v → f u t = f v t → u = v) : Low.Colors g
+'Low.Belt.color' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Low.Corner {V : Type} (g : V → V → Prop) (u x y z a b c : V) : Prop
+number of parameters: 9
+fields:
+  Low.Corner.xy : x ≠ y
+  Low.Corner.xz : x ≠ z
+  Low.Corner.yz : y ≠ z
+  Low.Corner.ua : u ≠ a
+  Low.Corner.ub : u ≠ b
+  Low.Corner.uc : u ≠ c
+  Low.Corner.ux : g u x
+  Low.Corner.uy : g u y
+  Low.Corner.uz : g u z
+  Low.Corner.ay : g a y
+  Low.Corner.az : g a z
+  Low.Corner.bx : g b x
+  Low.Corner.bz : g b z
+  Low.Corner.cx : g c x
+  Low.Corner.cy : g c y
+constructor:
+  Low.Corner.mk {V : Type} {g : V → V → Prop} {u x y z a b c : V} (xy : x ≠ y) (xz : x ≠ z) (yz : y ≠ z) (ua : u ≠ a)
+    (ub : u ≠ b) (uc : u ≠ c) (ux : g u x) (uy : g u y) (uz : g u z) (ay : g a y) (az : g a z) (bx : g b x) (bz : g b z)
+    (cx : g c x) (cy : g c y) : Low.Corner g u x y z a b c
+Low.corner_color {V : Type} {g : V → V → Prop} {u x y z a b c : V} (h : Low.Subcubic g) (ih : Low.Smaller g)
+  (co : Low.Covered g) (k : Low.Corner g u x y z a b c) : Low.Colors g
+'Low.corner_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+Low.colors {V : Type} [Fintype V] (g : V → V → Prop) (h : Low.Subcubic g) : Low.Colors g
+'Low.colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Low.subcubic {V : Type} [Fintype V] (g : V → V → Prop) (ir : ∀ (x : V), ¬g x x) (sy : ∀ (x y : V), g x y → g y x)
+  (de : ∀ (x : V) (T : Finset V), (∀ y ∈ T, g x y) → T.card ≤ 3) :
+  ∃ (c : V → V → Fin 5),
+    (∀ (x y : V), g x y → c x y = c y x) ∧
+      (∀ (x y z : V), g x y → g x z → c x y = c x z → y = z) ∧
+        ∀ (x y z w : V), g x y → g y z → g z w → g w x → x ≠ z → y ≠ w → c x y = c z w ∨ c y z = c w x
+'Low.subcubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Low.by_size {V : Type} [Fintype V] (g : V → V → Prop) (h : Low.Subcubic g) (P : (V → V → Prop) → Prop)
+  (step :
+    ∀ (r : V → V → Prop),
+      Low.Subcubic r →
+        (∀ (t : V → V → Prop),
+            (∀ (x y : V), t x y → r x y) → (∀ (x y : V), t x y → t y x) → (∃ (x : V) (y : V), r x y ∧ ¬t x y) → P t) →
+          P r) :
+  P g
+'Low.by_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Low.Legal {V : Type} {q : ℕ} (g : V → V → Prop) (c : V → V → Fin q) : Prop
+number of parameters: 4
+fields:
+  Low.Legal.sym : ∀ {x y : V}, g x y → c x y = c y x
+  Low.Legal.inj : ∀ {x y z : V}, g x y → g x z → c x y = c x z → y = z
+constructor:
+  Low.Legal.mk {V : Type} {q : ℕ} {g : V → V → Prop} {c : V → V → Fin q} (sym : ∀ {x y : V}, g x y → c x y = c y x)
+    (inj : ∀ {x y z : V}, g x y → g x z → c x y = c x z → y = z) : Low.Legal g c
+def Low.Bound : {V : Type} → (V → V → Prop) → ℕ → Prop :=
+fun {V : Type} (g : V → V → Prop) (m : ℕ) => ∀ (x : V) (T : Finset V), (∀ y ∈ T, g x y) → T.card ≤ m
+Low.greedy {V : Type} {g : V → V → Prop} [Fintype V] (h : Low.Subcubic g) (bd : Low.Bound g 2) :
+  ∃ (c : V → V → Fin 3), Low.Legal g c
+'Low.greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Low.isolated {V : Type} {g : V → V → Prop} {x y : V} [Fintype V] (h : Low.Subcubic g) (ih : Low.Smaller g) (e : g x y)
+  (miss : ¬∃ (z : V) (w : V), Low.Quad g x y z w) : Low.Colors g
+'Low.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Low.UniqueAt : {V : Type} → (V → V → Prop) → V → V → V → V → Prop :=
+fun {V : Type} (g : V → V → Prop) (x y z w : V) => ∀ (d u : V), Low.Quad g x y d u → d = z ∧ u = w
+def Low.Rung : {V : Type} → (V → V → Prop) → V → V → Prop :=
+fun {V : Type} (g : V → V → Prop) (x y : V) =>
+  ∃ (z : V) (w : V), Low.Quad g x y z w ∧ (¬Low.UniqueAt g x y z w ∨ ¬Low.UniqueAt g z w x y)
+def Low.Sparse : {V : Type} → (V → V → Prop) → Prop :=
+fun {V : Type} (g : V → V → Prop) =>
+  ∀ ⦃x y z w : V⦄, Low.Quad g x y z w → ¬Low.UniqueAt g x y z w → ¬Low.UniqueAt g y z w x → False
+Low.Rung.rev {V : Type} {g : V → V → Prop} {x y : V} (h : Low.Subcubic g) (r : Low.Rung g x y) : Low.Rung g y x
+'Low.Rung.rev' depends on axioms: [propext, Quot.sound]
+Low.Rung.read {V : Type} {g : V → V → Prop} {x y z w : V} (r : Low.Rung g x y) (q : Low.Quad g x y z w) :
+  ¬Low.UniqueAt g x y z w ∨ ¬Low.UniqueAt g z w x y
+'Low.Rung.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+Low.Rung.across {V : Type} {g : V → V → Prop} {x y z w : V} (r : Low.Rung g x y) (q : Low.Quad g x y z w) :
+  Low.Rung g z w
+'Low.Rung.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+Low.Rung.matching {V : Type} {g : V → V → Prop} {x y z : V} (h : Low.Subcubic g) (s : Low.Sparse g) (r : Low.Rung g x y)
+  (t : Low.Rung g x z) : y = z
+'Low.Rung.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+Low.Rung.rest {V : Type} {g : V → V → Prop} (h : Low.Subcubic g) (co : Low.Covered g) :
+  Low.Bound (fun (a b : V) => g a b ∧ ¬Low.Rung g a b) 2
+'Low.Rung.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Low.four_on_squares {V : Type} {g : V → V → Prop} [Fintype V] (h : Low.Subcubic g) (co : Low.Covered g)
+  (s : Low.Sparse g) : ∃ (f : V → V → Fin 5), Low.Nice g f ∧ ∀ (x y : V), ↑(f x y) < 4
+'Low.four_on_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Low.Bundle {V : Type} (g : V → V → Prop) (u v x y z : V) : Prop
+number of parameters: 7
+fields:
+  Low.Bundle.uv : u ≠ v
+  Low.Bundle.xy : x ≠ y
+  Low.Bundle.xz : x ≠ z
+  Low.Bundle.yz : y ≠ z
+  Low.Bundle.ux : g u x
+  Low.Bundle.uy : g u y
+  Low.Bundle.uz : g u z
+  Low.Bundle.vx : g v x
+  Low.Bundle.vy : g v y
+  Low.Bundle.vz : g v z
+constructor:
+  Low.Bundle.mk {V : Type} {g : V → V → Prop} {u v x y z : V} (uv : u ≠ v) (xy : x ≠ y) (xz : x ≠ z) (yz : y ≠ z)
+    (ux : g u x) (uy : g u y) (uz : g u z) (vx : g v x) (vy : g v y) (vz : g v z) : Low.Bundle g u v x y z
+def Low.tri : {V : Type} → V → V → V → V → Prop :=
+fun {V : Type} (x y z t : V) => t = x ∨ t = y ∨ t = z
+def Low.pos : {V : Type} → V → V → V → Fin 3 :=
+fun {V : Type} (x y t : V) => if t = x then 0 else if t = y then 1 else 2
+Low.pos_inj {V : Type} {x y r s : V} (e : Low.pos x y r = Low.pos x y s)
+  (same : r ≠ x → r ≠ y → s ≠ x → s ≠ y → r = s) : r = s
+'Low.pos_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Low.bundle_color {V : Type} {g : V → V → Prop} {x y z u v : V} (h : Low.Subcubic g) (ih : Low.Smaller g)
+  (co : Low.Covered g) (k : Low.Bundle g u v x y z) : Low.Colors g
+'Low.bundle_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.no_test (k : ℕ) :
+  let g := Sharp.W (6 + k);
+  Sharp.Simple g ∧
+    Sharp.Degree g 5 ∧
+      Sharp.Index g 5 ∧
+        (∀ q ≤ 5 + k, ∀ (c : Sharp.Node → Sharp.Node → Fin q), Sharp.Proper g c → ¬Sharp.Safe g c) ∧
+          Sharp.Free g (6 + k)
+'Sharp.no_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.minimal_squares (N : ℕ) :
+  ∃ (g : Sharp.Node → Sharp.Node → Prop) (S : Finset Sharp.Node), Sharp.Minimal S g ∧ N < S.card ∧ Sharp.AtMost g 5
+'Sharp.minimal_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.Lift.universal {R : Sharp.Sites} {n : ℕ} (h : Sharp.Input R n) (hn : 0 < n) (k : ℕ) :
+  ∃ (g : Sharp.Lift.Branch Sharp.Node k → Sharp.Lift.Branch Sharp.Node k → Prop),
+    Sharp.Simple g ∧
+      (∃ (S : Finset (Sharp.Lift.Branch Sharp.Node k)),
+          ∀ (x y : Sharp.Lift.Branch Sharp.Node k), g x y → x ∈ S ∧ y ∈ S) ∧
+        Sharp.Degree g (k + 9) ∧
+          Sharp.Index g (k + 9) ∧
+            ∀ {T : Type} (t : List (T × T)),
+              Sharp.Lift.Sprout t k →
+                ∀ (q : ℕ), Sharp.Lift.FreeOf t g q ↔ k + 9 ≤ q ∧ ∃ (f : ℕ → Fin q), Sharp.VProper R f
+'Sharp.Lift.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.Lift.all_thresholds (k r : ℕ) (hr : k + 9 ≤ r) :
+  ∃ (g : Sharp.Lift.Branch Sharp.Node k → Sharp.Lift.Branch Sharp.Node k → Prop),
+    Sharp.Simple g ∧
+      (∃ (S : Finset (Sharp.Lift.Branch Sharp.Node k)),
+          ∀ (x y : Sharp.Lift.Branch Sharp.Node k), g x y → x ∈ S ∧ y ∈ S) ∧
+        Sharp.Degree g (k + 9) ∧
+          Sharp.Index g (k + 9) ∧
+            ∀ {T : Type} (t : List (T × T)), Sharp.Lift.Sprout t k → ∀ (q : ℕ), Sharp.Lift.FreeOf t g q ↔ r ≤ q
+'Sharp.Lift.all_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.Lift.minimal_targets {T : Type} {t : List (T × T)} {k : ℕ} (ht : Sharp.Lift.Sprout t k) (N : ℕ) :
+  ∃ (V : Type) (g : V → V → Prop) (S : Finset V), Sharp.Lift.MinimalFor t S g ∧ N < S.card ∧ Sharp.AtMost g (k + 9)
+'Sharp.Lift.minimal_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.Pair.Patch : {V : Type} → (V → V → Prop) → V → V → V → V → V → V → Prop :=
+fun {V : Type} (g : V → V → Prop) (l r a b u v : V) =>
+  g l a ∧ g l b ∧ g r u ∧ g r v ∧ g a u ∧ g a v ∧ g b u ∧ g b v ∧ l ≠ u ∧ l ≠ v ∧ r ≠ a ∧ r ≠ b ∧ a ≠ b ∧ u ≠ v
+Sharp.Pair.transfer {V C : Type} {g : V → V → Prop} {c : V → V → C} (hg : Sharp.Simple g) (h : Sharp.Proper g c)
+  (s : Sharp.Safe g c) {l r a b u v : V} (p : Sharp.Pair.Patch g l r a b u v) : c l a = c r u ∨ c l a = c r v
+'Sharp.Pair.transfer' does not depend on any axioms
+def Sharp.Pair.adj : Sharp.Pair.Vertex → Sharp.Pair.Vertex → Prop :=
+fun (x y : Sharp.Pair.Vertex) =>
+  let a := min ↑x ↑y;
+  let b := max ↑x ↑y;
+  a < 3 ∧ 3 ≤ b ∧ b < 9 ∧ a = (b - 3) / 2 ∨
+    a < 3 ∧ 9 ≤ b ∧ a = ((b - 9) / 2 + 1) % 3 ∨ 3 ≤ a ∧ a < 9 ∧ 9 ≤ b ∧ (a - 3) / 2 = (b - 9) / 2
+Sharp.Pair.simple : Sharp.Simple Sharp.Pair.adj
+'Sharp.Pair.simple' does not depend on any axioms
+Sharp.Pair.degree : Sharp.Degree Sharp.Pair.adj 4
+'Sharp.Pair.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.Pair.index : Sharp.Index Sharp.Pair.adj 4
+'Sharp.Pair.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.Pair.six_needed {q : ℕ} (h : Sharp.Free Sharp.Pair.adj q) : 6 ≤ q
+'Sharp.Pair.six_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.Pair.free_iff (q : ℕ) : Sharp.Free Sharp.Pair.adj q ↔ 6 ≤ q
+'Sharp.Pair.free_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.Pair.triangle :
+  Fintype.card Sharp.Pair.Vertex = 15 ∧
+    Sharp.Simple Sharp.Pair.adj ∧
+      Sharp.Degree Sharp.Pair.adj 4 ∧ Sharp.Index Sharp.Pair.adj 4 ∧ ∀ (q : ℕ), Sharp.Free Sharp.Pair.adj q ↔ 6 ≤ q
+'Sharp.Pair.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.Pair.net : {E V : Type} → (E → V) → (E → V) → Sharp.Pair.Network V E → Sharp.Pair.Network V E → Prop :=
+fun {E V : Type} (L R : E → V) (x y : Sharp.Pair.Network V E) => ∃ (e : E), Sharp.Pair.Face✝ L R e x y
+Sharp.Pair.net_simple {E V : Type} {L R : E → V} (h : ∀ (e : E), L e ≠ R e) : Sharp.Simple (Sharp.Pair.net L R)
+'Sharp.Pair.net_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.Pair.pairLists : {E V : Type} → (E → V) → (E → V) → ℕ → Prop :=
+fun {E V : Type} (L R : E → V) (q : ℕ) =>
+  ∃ (f : E → Bool → Fin q),
+    (∀ (e : E), f e false ≠ f e true) ∧
+      ∀ (e d : E) (v : V), e ≠ d → v = L e ∨ v = R e → v = L d ∨ v = R d → ∀ (i j : Bool), f e i ≠ f d j
+Sharp.Pair.net_iff {E V : Type} {L R : E → V} [Nonempty E] (h : ∀ (e : E), L e ≠ R e) (q : ℕ) :
+  Sharp.Free (Sharp.Pair.net L R) q ↔ 3 ≤ q ∧ Sharp.Pair.pairLists L R q
+'Sharp.Pair.net_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.pick {q : ℕ} (hq : 5 ≤ q) :
+  ∃ (f : Fin q → Fin 5 → Fin q),
+    (∀ (t : Fin q), Function.Injective (f t)) ∧
+      (∀ (t : Fin q), f t 0 = t) ∧
+        ∀ (a b : Fin q),
+          a ≠ b →
+            ∃ (u : Bool),
+              f a (if u = true then 1 else 4) ≠ b ∧
+                a ≠ f b (if u = true then 1 else 4) ∧ f a (if u = true then 1 else 4) ≠ f b (if u = true then 1 else 4)
+'Sharp.pick' depends on axioms: [propext, Quot.sound]
+def Sharp.idx : Sharp.Slot → ℕ :=
+fun (s : Sharp.Slot) => Nat.pair s.1 s.2
+def Sharp.pin : (Sharp.Slot → Sharp.Slot) → ℕ → ℕ → ℕ × ℕ :=
+fun (M : Sharp.Slot → Sharp.Slot) (i k : ℕ) =>
+  let s := (i, k / 4);
+  (if k % 4 = 2 then min (Sharp.idx s) (Sharp.idx (M s)) else Sharp.idx s, k % 4)
+Sharp.pin_eq {M : Sharp.Slot → Sharp.Slot} (hm : Function.Involutive M) (i j : ℕ) :
+  Sharp.pin M i (4 * j + 2) = Sharp.pin M (M (i, j)).1 (4 * (M (i, j)).2 + 2)
+'Sharp.pin_eq' depends on axioms: [propext, Quot.sound]
+Sharp.ordinary (A : Sharp.Sites) {M : Sharp.Slot → Sharp.Slot} (hm : Function.Involutive M) :
+  ∃ (c : Sharp.Node → Sharp.Node → Fin 5), Sharp.Proper (Sharp.G A (Sharp.pin M)) c
+'Sharp.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.OptionOK : {q : ℕ} → (Fin q → Fin 5 → Fin q) → Fin q → Fin q → Bool → Prop :=
+fun {q : ℕ} (f : Fin q → Fin 5 → Fin q) (a b : Fin q) (u : Bool) =>
+  f a (if u = true then 1 else 4) ≠ b ∧
+    a ≠ f b (if u = true then 1 else 4) ∧ f a (if u = true then 1 else 4) ≠ f b (if u = true then 1 else 4)
+Sharp.prescribe {q : ℕ} (hq : 5 ≤ q) {M : Sharp.Slot → Sharp.Slot} (hm : Function.Involutive M) {A : Sharp.Sites}
+  (t : Sharp.Slot → Fin q) (same : ∀ (i k : ℕ), A i k → A i (k + 1) → t (i, k / 4) = t (i, (k + 1) / 4))
+  (diff : ∀ (s : Sharp.Slot), M s ≠ s → t s ≠ t (M s)) :
+  ∃ (c : Sharp.Node → Sharp.Node → Fin q),
+    Sharp.Proper (Sharp.G A (Sharp.pin M)) c ∧
+      Sharp.Safe (Sharp.G A (Sharp.pin M)) c ∧
+        (∀ (i k : ℕ), A i k → c (Sharp.loc (Sharp.pin M) i k 4) (Sharp.loc (Sharp.pin M) i k 5) = t (i, k / 4)) ∧
+          ∃ (F : Sharp.Map5 (Fin q)) (B : Sharp.Flag), Sharp.Matches A (Sharp.pin M) F B (fun (x x : ℕ) => false) c
+'Sharp.prescribe' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.tag : Sharp.Node → Sharp.Node → Sharp.Node :=
+fun (x y : Sharp.Node) =>
+  let u := min x.1 y.1;
+  let v := max x.1 y.1;
+  let i := if x.1 = 9 then y.2.1 else x.2.1;
+  let k := if x.1 = 9 then y.2.2 else if y.1 = 9 then x.2.2 else max x.2.2 y.2.2;
+  if 10 * u + v = 9 then (1, i, k) else if 10 * u + v ∈ [3, 12, 45, 89] then (0, i, 0) else (2, i, k)
+def Sharp.stamp : ℕ → ℕ → ℕ → Sharp.Node :=
+fun (i k d : ℕ) => (d, i, if d = 0 then 0 else k + 1)
+Sharp.marked (P : Sharp.Ports) (i k : ℕ) (x y : Fin 10) (e : Sharp.Edge x y) :
+  Sharp.tag (Sharp.loc P i k x) (Sharp.loc P i k y) = Sharp.stamp i k (Sharp.kind x y) ∧
+    Sharp.tag (Sharp.loc P i k y) (Sharp.loc P i k x) = Sharp.stamp i k (Sharp.kind y x)
+'Sharp.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.splitColour : {C : Type} → (Sharp.Node → Sharp.Node → C) → Sharp.Node → Sharp.Node → C × Sharp.Node :=
+fun {C : Type} (c : Sharp.Node → Sharp.Node → C) (x y : Sharp.Node) => (c x y, Sharp.tag x y)
+Sharp.split_proper {P : Sharp.Ports} {A : Sharp.Sites} {C : Type} {c : Sharp.Node → Sharp.Node → C}
+  (p : Sharp.Proper (Sharp.G A P) c) : Sharp.Proper (Sharp.G A P) (Sharp.splitColour c)
+'Sharp.split_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.split_safe {P : Sharp.Ports} {A : Sharp.Sites} {C : Type} {c : Sharp.Node → Sharp.Node → C} {F : Sharp.Map5 C}
+  {B : Sharp.Flag} (mat : Sharp.Matches A P F B (fun (x x : ℕ) => false) c) :
+  Sharp.Safe (Sharp.G A P) (Sharp.splitColour c)
+'Sharp.split_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.star_bound {V : Type} {g : V → V → Prop} {q : ℕ} {c : V → V → Fin q} (hc : Sharp.Proper g c) : Sharp.AtMost g q
+'Sharp.star_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.parameters {A : Sharp.Sites} {M : Sharp.Slot → Sharp.Slot} (hm : Function.Involutive M) {i k : ℕ} (act : A i k) :
+  Sharp.Degree (Sharp.G A (Sharp.pin M)) 5 ∧ Sharp.Index (Sharp.G A (Sharp.pin M)) 5
+'Sharp.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.readOut : {C : Type} → Sharp.Ports → (Sharp.Node → Sharp.Node → C) → ℕ → C :=
+fun {C : Type} (P : Sharp.Ports) (c : Sharp.Node → Sharp.Node → C) (i : ℕ) => c (Sharp.loc P i 0 4) (Sharp.loc P i 0 5)
+Sharp.signal {C : Type} {A : Sharp.Sites} {P : Sharp.Ports} {c : Sharp.Node → Sharp.Node → C}
+  (p : Sharp.Proper (Sharp.G A P) c) (s : Sharp.Safe (Sharp.G A P) c) (i k : ℕ) (t : ∀ l ≤ k, A i l) :
+  c (Sharp.loc P i k 9) (Sharp.loc P i k 8) = Sharp.readOut P c i
+'Sharp.signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.conflict {C : Type} {A : Sharp.Sites} {M : Sharp.Slot → Sharp.Slot} (hm : Function.Involutive M)
+  {c : Sharp.Node → Sharp.Node → C} (p : Sharp.Proper (Sharp.G A (Sharp.pin M)) c)
+  (s : Sharp.Safe (Sharp.G A (Sharp.pin M)) c) (i j v w : ℕ) (he : M (i, j) = (v, w)) (hne : (i, j) ≠ (v, w))
+  (hi : ∀ l ≤ 4 * j + 2, A i l) (hv : ∀ l ≤ 4 * w + 2, A v l) :
+  Sharp.readOut (Sharp.pin M) c i ≠ Sharp.readOut (Sharp.pin M) c v
+'Sharp.conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.spectrum {n : ℕ} {R : Sharp.Sites} (h : Sharp.Input R n) (hn : 0 < n) (q : ℕ) :
+  Sharp.Exact (Sharp.board R n) q ↔ 5 ≤ q ∧ (∃ (t : ℕ → Fin q), Sharp.VProper R t) ∧ q ≤ n + 20 * n * n
+'Sharp.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.full_spectrum {n : ℕ} (hn : 5 ≤ n) (q : ℕ) : Sharp.Exact (Sharp.W n) q ↔ n ≤ q ∧ q ≤ n + 20 * n * n
+'Sharp.full_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.Lift.lifted_interval {n : ℕ} (hn : 5 ≤ n) (S : Finset Sharp.Node)
+  (sp : ∀ (x y : Sharp.Node), Sharp.W n x y → x ∈ S ∧ y ∈ S) {T : Type} {t : List (T × T)} {k : ℕ}
+  (ht : Sharp.Lift.Sprout t k) (q : ℕ) :
+  Sharp.Lift.ExactOf t (Sharp.Lift.Tree (Sharp.W n) S k) q ↔
+    max n (k + 9) ≤ q ∧ q ≤ n + 20 * n * n + Sharp.Lift.newEdges S k
+'Sharp.Lift.lifted_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.low_degree {V : Type} (g : V → V → Prop) (h : Sharp.Simple g) (S : Finset V)
+  (supp : ∀ (x y : V), g x y → x ∈ S ∧ y ∈ S) (de : Sharp.AtMost g 3) : Sharp.Free g 5
+'Sharp.low_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.paint : ℕ → Bool → Bool → Fin 10 → Fin 10 → Fin 5 :=
+fun (k : ℕ) (b u : Bool) (x y : Fin 10) => Sharp.entry✝ (Sharp.phase✝ k) b u x y
+Sharp.table_proper (k : ℕ) (b u : Bool) : Sharp.Proper Sharp.Edge (Sharp.paint k b u)
+'Sharp.table_proper' depends on axioms: [propext, Quot.sound]
+def Sharp.kind : Fin 10 → Fin 10 → ℕ :=
+fun (a b : Fin 10) =>
+  let n := 10 * min ↑a ↑b + max ↑a ↑b;
+  if n = 9 then 1 else if n ∈ [3, 12, 45, 67, 89] then 0 else 2
+Sharp.marked_safe (k : ℕ) (b : Bool) :
+  Sharp.Safe Sharp.Edge fun (x y : Fin 10) => (Sharp.paint k b false x y, Sharp.kind x y)
+'Sharp.marked_safe' depends on axioms: [propext, Quot.sound]
+Sharp.table_safe (k : ℕ) (b : Bool) : Sharp.Safe Sharp.Edge (Sharp.paint k b false)
+'Sharp.table_safe' depends on axioms: [propext, Quot.sound]
+Sharp.table_seam (k : ℕ) (b u : Bool) : Sharp.paint k b u 4 5 = 0 ∧ Sharp.paint k b u 6 7 = 0
+'Sharp.table_seam' depends on axioms: [propext, Quot.sound]
+Sharp.table_tip (k : ℕ) (b u : Bool) (h : k % 4 = 2) :
+  (Sharp.paint k b u 9 0 = if b = true then 1 else 4) ∧ Sharp.paint k b u 9 8 = if u = true then 2 else 0
+'Sharp.table_tip' depends on axioms: [propext, Quot.sound]
+Sharp.table_fit (k : ℕ) (b d u v : Bool) (hb : k % 4 = 1 → b = d) (a x y : Fin 10) (ha : a = 4 ∨ a = 5)
+  (hx : Sharp.Edge a x) (hy : Sharp.Edge (if a = 4 then 7 else 6) y)
+  (eq : Sharp.paint k b u a x = Sharp.paint (k + 1) d v (if a = 4 then 7 else 6) y) : x = 4 ∧ y = 7 ∨ x = 5 ∧ y = 6
+'Sharp.table_fit' depends on axioms: [propext, Quot.sound]
+structure Sharp.Input (R : Sharp.Sites) (n : ℕ) : Prop
+number of parameters: 2
+fields:
+  Sharp.Input.sym : ∀ {i j : ℕ}, R i j → R j i
+  Sharp.Input.ends : ∀ {i j : ℕ}, R i j → i < n ∧ i ≠ j
+constructor:
+  Sharp.Input.mk {R : Sharp.Sites} {n : ℕ} (sym : ∀ {i j : ℕ}, R i j → R j i)
+    (ends : ∀ {i j : ℕ}, R i j → i < n ∧ i ≠ j) : Sharp.Input R n
+def Sharp.VProper : {C : Type} → Sharp.Sites → (ℕ → C) → Prop :=
+fun {C : Type} (R : Sharp.Sites) (t : ℕ → C) => ∀ (i j : ℕ), R i j → t i ≠ t j
+def Sharp.turn : Sharp.Sites → Sharp.Slot → Sharp.Slot :=
+fun (R : Sharp.Sites) (s : Sharp.Slot) => if R s.1 s.2 then (s.2, s.1) else s
+def Sharp.box : ℕ → Sharp.Sites :=
+fun (n i k : ℕ) => i < n ∧ k < 4 * n
+def Sharp.board : Sharp.Sites → ℕ → Sharp.Node → Sharp.Node → Prop :=
+fun (R : Sharp.Sites) (n : ℕ) => Sharp.G (Sharp.box n) (Sharp.pin (Sharp.turn R))
+Sharp.invol {R : Sharp.Sites} {n : ℕ} (h : Sharp.Input R n) : Function.Involutive (Sharp.turn R)
+'Sharp.invol' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.extract {R : Sharp.Sites} {n : ℕ} {C : Type} {c : Sharp.Node → Sharp.Node → C} (h : Sharp.Input R n)
+  (p : Sharp.Proper (Sharp.board R n) c) (s : Sharp.Safe (Sharp.board R n) c) :
+  Sharp.VProper R (Sharp.readOut (Sharp.pin (Sharp.turn R)) c)
+'Sharp.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.extension {R : Sharp.Sites} {n q : ℕ} (h : Sharp.Input R n) (hq : 5 ≤ q) (t : ℕ → Fin q)
+  (pt : Sharp.VProper R t) :
+  ∃ (c : Sharp.Node → Sharp.Node → Fin q),
+    Sharp.Proper (Sharp.board R n) c ∧
+      Sharp.Safe (Sharp.board R n) c ∧
+        (∀ i < n, Sharp.readOut (Sharp.pin (Sharp.turn R)) c i = t i) ∧
+          ∃ (F : Sharp.Map5 (Fin q)) (B : Sharp.Flag),
+            Sharp.Matches (Sharp.box n) (Sharp.pin (Sharp.turn R)) F B (fun (x x : ℕ) => false) c
+'Sharp.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.transfer {R : Sharp.Sites} {n : ℕ} (h : Sharp.Input R n) (hn : 0 < n) :
+  Sharp.Simple (Sharp.board R n) ∧
+    Sharp.Degree (Sharp.board R n) 5 ∧
+      Sharp.Index (Sharp.board R n) 5 ∧
+        (∀ (q : ℕ), Sharp.Free (Sharp.board R n) q ↔ 5 ≤ q ∧ ∃ (t : ℕ → Fin q), Sharp.VProper R t) ∧
+          ∃ (S : Finset Sharp.Node), S.card ≤ 40 * n * n ∧ ∀ (x y : Sharp.Node), Sharp.board R n x y → x ∈ S ∧ y ∈ S
+'Sharp.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.complete : ℕ → Sharp.Sites :=
+fun (n i j : ℕ) => i < n ∧ j < n ∧ i ≠ j
+Sharp.full_input (n : ℕ) : Sharp.Input (Sharp.complete n) n
+'Sharp.full_input' does not depend on any axioms
+def Sharp.W : ℕ → Sharp.Node → Sharp.Node → Prop :=
+fun (n : ℕ) => Sharp.board (Sharp.complete n) n
+Sharp.fixed {n : ℕ} (hn : 5 ≤ n) :
+  Sharp.Simple (Sharp.W n) ∧
+    Sharp.Degree (Sharp.W n) 5 ∧
+      Sharp.Index (Sharp.W n) 5 ∧
+        (∀ (q : ℕ), Sharp.Free (Sharp.W n) q ↔ n ≤ q) ∧
+          ∃ (S : Finset Sharp.Node), S.card ≤ 40 * n * n ∧ ∀ (x y : Sharp.Node), Sharp.W n x y → x ∈ S ∧ y ∈ S
+'Sharp.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.MinimalForProperty : {V : Type} → ((V → V → Prop) → Prop) → Finset V → (V → V → Prop) → Prop :=
+fun {V : Type} (P : (V → V → Prop) → Prop) (S : Finset V) (g : V → V → Prop) =>
+  (∀ (x : V), x ∈ S ↔ ∃ (y : V), g x y) ∧
+    Sharp.Simple g ∧
+      P g ∧
+        ∀ (h : V → V → Prop), Sharp.Simple h → (∀ (x y : V), h x y → g x y) → (∃ (x : V) (y : V), g x y ∧ ¬h x y) → ¬P h
+def Sharp.Minimal : {V : Type} → Finset V → (V → V → Prop) → Prop :=
+fun {V : Type} (S : Finset V) (g : V → V → Prop) => Sharp.MinimalForProperty Sharp.Forces S g
+Sharp.trim {V : Type} {g : V → V → Prop} (P : (V → V → Prop) → Prop) (sg : Sharp.Simple g)
+  (fin : ∃ (F : Finset V), ∀ (x y : V), g x y → x ∈ F ∧ y ∈ F) (hp : P g) :
+  ∃ (h : V → V → Prop) (S : Finset V), Sharp.MinimalForProperty P S h ∧ ∀ (x y : V), h x y → g x y
+'Sharp.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.large_base {V : Type} {g : V → V → Prop} {d : ℕ} (sg : Sharp.Simple g)
+  (fin : ∃ (F : Finset V), ∀ (x y : V), g x y → x ∈ F ∧ y ∈ F) (deg : Sharp.Degree g d) (_idx : Sharp.Index g d)
+  (_hd : 1 ≤ d) (hf : Sharp.Forces g) {N : ℕ}
+  (hl :
+    ∀ (h : V → V → Prop) (S : Finset V),
+      Sharp.Simple h →
+        (∀ (x y : V), h x y → g x y) → (∀ (x y : V), h x y → x ∈ S ∧ y ∈ S) → Sharp.Forces h → N < S.card) :
+  ∃ (G : V → V → Prop) (S : Finset V), Sharp.Minimal S G ∧ N < S.card ∧ Sharp.AtMost G d
+'Sharp.large_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sharp.Lift.MinimalFor : {V T : Type} → List (T × T) → Finset V → (V → V → Prop) → Prop :=
+fun {V T : Type} (t : List (T × T)) (S : Finset V) (g : V → V → Prop) =>
+  Sharp.MinimalForProperty (Sharp.Lift.ForcesOf t) S g
+Sharp.Lift.large {V T : Type} {g : V → V → Prop} {t : List (T × T)} {d k : ℕ} (ht : Sharp.Lift.Sprout t k)
+  (sg : Sharp.Simple g) (fin : ∃ (F : Finset V), ∀ (x y : V), g x y → x ∈ F ∧ y ∈ F) (deg : Sharp.Degree g d)
+  (idx : Sharp.Index g d) (hd : 1 ≤ d) (hf : Sharp.Forces g) {N : ℕ}
+  (hl :
+    ∀ (h : V → V → Prop) (S : Finset V),
+      Sharp.Simple h →
+        (∀ (x y : V), h x y → g x y) → (∀ (x y : V), h x y → x ∈ S ∧ y ∈ S) → Sharp.Forces h → N < S.card) :
+  ∃ (W : Type) (G : W → W → Prop) (S : Finset W),
+    Sharp.Lift.MinimalFor t S G ∧ N < S.card ∧ Sharp.AtMost G (Sharp.Lift.bound d k)
+'Sharp.Lift.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS transitive axiom audit for 710 declarations, union [propext, Quot.sound, Classical.choice]
+$ lean -j1 -DwarningAsError=true --run Replay.lean
+Sharp.Base  21 declarations
+Sharp.Force  6 declarations
+Sharp.Frame  32 declarations
+Sharp.Local  32 declarations
+Sharp.Table  32 declarations
+Sharp.Glue  25 declarations
+Sharp.Pick  24 declarations
+Sharp.Plug  24 declarations
+Sharp.Signal  8 declarations
+Sharp.Transfer  33 declarations
+Sharp.Interpolate  2 declarations
+Sharp.Cap  3 declarations
+Sharp.Comparison  8 declarations
+Sharp.LiftTree  27 declarations
+Sharp.LiftTarget  46 declarations
+Sharp.LiftColour  22 declarations
+Sharp.Lift  4 declarations
+Sharp.LiftExactCount  11 declarations
+Sharp.LiftExact  10 declarations
+Sharp.LiftExactInterval  9 declarations
+Sharp.Loop  17 declarations
+Sharp.LowBase  50 declarations
+Sharp.LowBelt  17 declarations
+Sharp.LowTripod  28 declarations
+Sharp.LowCube  36 declarations
+Sharp.LowPeel  23 declarations
+Sharp.LowRungs  14 declarations
+Sharp.LowMain  5 declarations
+Sharp.Trim  6 declarations
+Sharp.Main  15 declarations
+Sharp.Pair  90 declarations
+Sharp.Refine  6 declarations
+Sharp.Spectrum  17 declarations
+Sharp.SpectrumLift  6 declarations
+Sharp.Subcubic  1 declarations
+Sharp  0 declarations
+710 entries, 0 identical repeats
+PASS kernel replay, 36 modules, 710 declarations, 497 theorem declarations
+SHA-256 of verification inputs
+55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea  lean-toolchain
+a7ad60e5e5c235d2a0937bde82c544495d7e9fd1ab03b06599df4f85cf9ba390  lakefile.toml
+8e16dd7699fdf466e91ae0ceb5c31ce266b792d4a05fdf482ade42b6e5718d78  lake-manifest.json
+c1517379a24d048a2e62b955b49d08a91bda8060ecf066493e92582dbd2860b0  Replay.lean
+ed51a0b944a8858bcb61193a5d5b430ec048225cf0f4da033f3e4daa4e99af9c  Audit.lean
+e81be94047c137143630b7feef1acc0bad94813d6b257a8065b537238298170c  Sharp.lean
+f1eea2c9044477744d332c31fc5f37cd5e46212636a801db093aa479e5bbb848  verify.py
+f339c31b1fdeb63050452c7ff2ee8f627384ce5fee8c9ca635bfcac49d77c9d5  Sharp/Base.lean
+707274f9718ed271d7da05f8bfb0e292027e5aa3a9318fab770acb9d24488970  Sharp/Cap.lean
+94a900477a5bdd97f1dabbebaf44b49f473c575e79d0d12a133b5994427798db  Sharp/Comparison.lean
+784c2875690376a7fb00677036871231ced0cdb7bdee2f6bdc7553abb483123f  Sharp/Force.lean
+19fce996ebfbe31b177a99ad62a80904b177a2ddf99ae0c04c3f6524b55a8a6c  Sharp/Frame.lean
+7307c21088ad7a1abc5e42ccf9d6e7bdc956811136f169e91396d0a9674b55b4  Sharp/Glue.lean
+d8847123bcc2b8c3fe782a7d46824566bf90d9dd9ca2312a8238b1e511158642  Sharp/Interpolate.lean
+cda8a981942513816b47a13ce740fb040b93cc79ece5a4be777351ebab948db8  Sharp/Lift.lean
+d6fded3308bacf0eac799600dedb73c337af45089eb8846d9d8ac997ca468030  Sharp/LiftColour.lean
+e4d794492ac0c50ae5d74e3a41b71d48b45247bdc5dd6991f6b3af95ba768bb5  Sharp/LiftExact.lean
+b6bdcc018e88fd1e68b90ba1deffb67e3bfb9381d7424b1579447d278901329c  Sharp/LiftExactCount.lean
+5aefcdf509de88ab8fc7d83d31733b3179925d5bbc7522ed9e67f052ed6a3e21  Sharp/LiftExactInterval.lean
+603efddf5c24cea92d54fb9a142efd07406e009bda7e20afff45c75559f0d43f  Sharp/LiftTarget.lean
+0596daf4b3a77709e0b2beebbfa18994b4e88870976577bef0611033619f57a6  Sharp/LiftTree.lean
+efa33068ab30d9424733df6e2bae7915ea7e705b5cac6cb4a39d7060243d39a9  Sharp/Local.lean
+e7646d91e5625a3a122758814be50e82e948e00594b531585311222aa4b90ee0  Sharp/Loop.lean
+7c2b2dcc363a325e00b89666aded23e01eb303fdb0c6b0583c5577e0c406270c  Sharp/LowBase.lean
+7382817ca9069b1ed08c49d8bcde111120ae8596edbb9d63aa7f0da2cfcab1ea  Sharp/LowBelt.lean
+371db154f998e25d62decfb01accd3f29fc71eded21d971a9d00cfab1cf40861  Sharp/LowCube.lean
+5713587213663174d42d4c0b3175101b223ff77d5a98b230e1307de7ac7582d4  Sharp/LowMain.lean
+5043c31176ebd2e10ac7a4c8fd4763e342583da14e710361de637e3a325fca77  Sharp/LowPeel.lean
+aefc4d5f00217da1403199332568e8547f1a1773ac4d5e5fe3a81b5c2b607cb6  Sharp/LowRungs.lean
+b4591f0ffceec5fb8a4fdfd09595b959c3b6f8ec5a880f6870a9bf4d61eb2eb1  Sharp/LowTripod.lean
+cfdb6a047767cb6c032fb440ef19d2e71b143692bfe333a76b6c7188f0fb6a81  Sharp/Main.lean
+096e3303d0b1b04abb6f62e78394cb8ce03603f4dff2811932b55258ec459118  Sharp/Pair.lean
+69cd34fb417a1920aabaef9256f3e711c09a4731712737f1c1929212537a1b30  Sharp/Pick.lean
+3b2cd10be918e19b8d75f7b2798df6ec0756ef3598cc445a5f7c3ee1082fdbc6  Sharp/Plug.lean
+6a77db5ac80a06d5e4daff9fd1c0935e3e71c532e425bd5ddfe7ab4b95d02a0c  Sharp/Refine.lean
+35f67844e082415d7a2cd3aab0761b9f0a0ca876cb5d467422195cd3b4a6dda2  Sharp/Signal.lean
+4c665af68b1674b3ac7727266e20686aa0a726a0575e202b227ea9c88b39477f  Sharp/Spectrum.lean
+541492f684fe53a9c2651be4ade1b4d4eadae2faa228addab75bd9a998495077  Sharp/SpectrumLift.lean
+b6e1da3c09e8ab46aaacb3716f20f69c82b472b6883e9fafa38835596b2b1cbe  Sharp/Subcubic.lean
+8c69344904740f783892d7b4351c2f9def70ac3064c5563c9bedabab176b59d4  Sharp/Table.lean
+ba31f1db7c6452bad5904ce08c0654c0c610263506dae6684c9531781cb1339b  Sharp/Transfer.lean
+27a5914d033eb8358f43e462c594a0e6912f1b0920cd27cc110b9726768f489c  Sharp/Trim.lean
+PASS all checks

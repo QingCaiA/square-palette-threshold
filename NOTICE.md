@@ -1,0 +1,12 @@
+# Authorship and licences
+
+© 2026 QingCaiA. OpenAI Codex contributed to the mathematical investigation, construction and verification of examples, formal proofs, scripts, literature review and writing. The public repository is [square-palette-threshold](https://github.com/QingCaiA/square-palette-threshold).
+
+* Source code, scripts and build files use the [MIT licence](LICENSE).
+* The paper, diagram, documentation, reports and verification transcripts use [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) ([legal code](https://creativecommons.org/licenses/by/4.0/legalcode.en)). Attribute QingCaiA, credit the contribution above, link the source and licence and indicate changes.
+
+## Reuse and provenance
+
+The verification infrastructure, licence, metadata and pinned dependency setup adapt the [MIT-licensed anti-ramsey-palettes release](https://github.com/QingCaiA/anti-ramsey-palettes/tree/fb0f174a97426913fd19260d4b13d502cf90ca82) by QingCaiA, in particular its [verifier](https://github.com/QingCaiA/anti-ramsey-palettes/blob/fb0f174a97426913fd19260d4b13d502cf90ca82/verify.py) and [replay driver](https://github.com/QingCaiA/anti-ramsey-palettes/blob/fb0f174a97426913fd19260d4b13d502cf90ca82/Replay.lean). The package name, declaration inventory and module prefix are specific to this library. The earlier infrastructure in turn derived from [rainbow-triangle-trees at 154a10f](https://github.com/QingCaiA/rainbow-triangle-trees/tree/154a10f63f0315b2ee85d79184d6afc6b8335e7e). Both [original](https://github.com/QingCaiA/anti-ramsey-palettes/blob/fb0f174a97426913fd19260d4b13d502cf90ca82/LICENSE) [notices](https://github.com/QingCaiA/rainbow-triangle-trees/blob/154a10f63f0315b2ee85d79184d6afc6b8335e7e/LICENSE) are identical and preserved in LICENSE. The mathematical definitions follow the previous project's edge-relation conventions. The proofs in Sharp were written for the present work. The earlier results and external sources are credited in [the paper](PAPER.md) and [the comparison](PRIORITY.md).
+
+[Lean 4.19.0](https://github.com/leanprover/lean4/tree/v4.19.0), [Mathlib](https://github.com/leanprover-community/mathlib4/tree/c44e0c8ee63ca166450922a373c7409c5d26b00b) and the remaining packages in the [manifest](lake-manifest.json) retain their original licences. No dependency binaries, third-party articles or unrelated projects are distributed here.
